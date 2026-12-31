@@ -1,4 +1,6 @@
-# JaSub — Real-Time Meeting Transcription & Translation
+# LiveSub for macOS — Real-Time Meeting Transcription & Translation
+
+> Formerly **JaSub** (renamed after 0.3.13). Settings and permissions carry over.
 
 > Also available on iPhone & iPad: **[LiveSub →](https://apps.apple.com/tw/app/livesub/id6771318855)**
 
@@ -12,18 +14,18 @@ Uses Apple's native stack exclusively:
 
 ## Download
 
-**[→ Download the latest JaSub (DMG)](https://github.com/ultima6-tw/livesub-macos/releases/latest)**
+**[→ Download the latest LiveSub (DMG)](https://github.com/ultima6-tw/livesub-macos/releases/latest)**
 
 > Requires macOS 26.4+ (Tahoe) + Apple Intelligence + Apple Silicon.  
 > Signed with Developer ID and notarised by Apple — opens without Gatekeeper warnings.
 
 ### Updating
 
-From 0.3.13 on, JaSub checks GitHub for a new version once a day and asks before installing (Sparkle; turn off with **Check for Updates Automatically** in the menu, or use **Check Now**). To get 0.3.13 from an older version, download the DMG once and drag JaSub into Applications to replace it.
+From 0.3.13 on, LiveSub checks GitHub for a new version once a day and asks before installing (Sparkle; turn off with **Check for Updates Automatically** in the menu, or use **Check Now**). From an older version, download the DMG once, drag LiveSub into Applications, and move the old JaSub.app to the Trash.
 
 > Upgrading from **0.3.8 or earlier** (ad-hoc signed builds): first remove JaSub from **System Settings → Privacy & Security → Screen Recording** and **Microphone**, then install, launch, grant permissions again, and relaunch once. Releases signed with the same Developer ID keep their permissions.
 
-![JaSub subtitle overlay windows](app/docs/screenshot-overview.png)
+![LiveSub subtitle overlay windows](app/docs/screenshot-overview.png)
 
 ---
 
@@ -49,7 +51,7 @@ Install the language pairs you need (e.g. English ↔ Chinese, Japanese ↔ Chin
 ```bash
 cd app
 ./setup.sh        # install xcodegen and generate .xcodeproj (first time only)
-./package.sh      # Release build → sign → notarise → dist/JaSub-<version>.dmg + dist/appcast.xml
+./package.sh      # Release build → sign → notarise → dist/LiveSub-<version>.dmg + dist/appcast.xml
 ```
 
 `package.sh` needs a Developer ID Application certificate, a `notarytool` keychain profile and the Sparkle EdDSA private key (see the header of the script). To build for yourself without these, open `JaSub.xcodeproj` in Xcode and sign with your own team.
@@ -79,8 +81,8 @@ cd app
 | Custom vocabulary | Optional word lists (names, jargon, drug names…) given to speech recognition as hints and used to correct near-miss spellings; add `term = translation` to force a translation. Manage, reorder, import/export as plain text; example lists included |
 | Speak translation to headphones | Reads each translated sentence aloud — headphones only; selectable voice per target language and a translation-volume slider |
 | Automatic updates | Daily check on GitHub (Sparkle 2, EdDSA-signed), asks before installing; can be turned off |
-| Session log | Auto-creates `~/Documents/JaSub/YYYY-MM-DD HH-mm.txt` on start, appends each sentence in real time |
-| Log folder | Opens `~/Documents/JaSub` in Finder |
+| Session log | Auto-creates `~/Documents/LiveSub/YYYY-MM-DD HH-mm.txt` on start, appends each sentence in real time |
+| Log folder | Opens `~/Documents/LiveSub` in Finder |
 
 ![Subtitle windows — resizable, font size 12–40pt](app/docs/screenshot-subtitles.png)
 

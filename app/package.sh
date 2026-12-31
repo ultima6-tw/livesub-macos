@@ -1,13 +1,14 @@
 #!/bin/bash
-# JaSub 打包腳本：Release build + 簽章 + 公證（notarize）+ DMG
-# 輸出：dist/JaSub-<version>.dmg
+# LiveSub 打包腳本：Release build + 簽章 + 公證（notarize）+ DMG
+# 輸出：dist/LiveSub-<version>.dmg
 # 需要 keychain 中已安裝「Developer ID Application」憑證，
 # 以及已用 `xcrun notarytool store-credentials "jasub-notarize" ...` 存好的認證設定檔，
 # 以及 login keychain 中的 Sparkle EdDSA 私鑰（產生 appcast.xml 用，見步驟 8）
 
 set -e
 
-APP_NAME="JaSub"
+APP_NAME="LiveSub"     # 產品名稱（.app／DMG 檔名）
+SCHEME="JaSub"         # Xcode 專案／scheme 沿用舊名
 PROJECT="JaSub.xcodeproj"
 DERIVED="/tmp/jasub-build"
 RELEASE_APP="$DERIVED/Build/Products/Release/$APP_NAME.app"
@@ -31,7 +32,7 @@ echo "▸ Building $APP_NAME (Release)..."
 rm -rf "$DERIVED/Build/Products/Release"
 
 BUILD_LOG=$(mktemp)
-xcodebuild -project "$PROJECT" -scheme "$APP_NAME" -configuration Release \
+xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
            -derivedDataPath "$DERIVED" \
            CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
            build > "$BUILD_LOG" 2>&1
@@ -154,7 +155,7 @@ echo "發版：gh release create v$VERSION \"$DMG_PATH\" \"$DIST/appcast.xml\" .
 echo "      （appcast.xml 一定要一起上傳，舊版 app 才收得到更新）"
 echo ""
 echo "安裝方式："
-echo "  1. 開啟 DMG → 將 JaSub.app 拖入 Applications → 退出 DMG"
+echo "  1. 開啟 DMG → 將 LiveSub.app 拖入 Applications → 退出 DMG"
 echo "  2. 從 Applications 啟動（不要從 DMG 或專案資料夾直接啟動）"
 echo ""
 echo "⚠️  注意：直接從 DMG 或 build 資料夾啟動會讓 macOS 記錯路徑，"

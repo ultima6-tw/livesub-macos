@@ -490,7 +490,7 @@ final class TranslationEngine: ObservableObject {
         guard osVer.majorVersion > 26 || (osVer.majorVersion == 26 && osVer.minorVersion >= 4) else {
             DiagnosticLog.shared.log("[FAIL] macOS version \(osVer.majorVersion).\(osVer.minorVersion).\(osVer.patchVersion) — requires 26.4+")
             startError = String(format: NSLocalizedString("error.macOSVersion",
-                value: "JaSub requires macOS 26.4 or later (current: %@).",
+                value: "LiveSub requires macOS 26.4 or later (current: %@).",
                 comment: ""), "\(osVer.majorVersion).\(osVer.minorVersion)")
             return
         }
@@ -537,7 +537,7 @@ final class TranslationEngine: ObservableObject {
             CGRequestScreenCaptureAccess()
             isRunning = false
             startError = NSLocalizedString("error.screenCapture",
-                value: "JaSub requires Screen Recording permission to capture system audio. Please grant it in System Settings → Privacy & Security → Screen Recording, then click Start again.\n\nUpgrading? Remove the JaSub entry from Screen Recording, relaunch JaSub, grant permission when prompted, then relaunch once more when macOS asks you to.",
+                value: "LiveSub requires Screen Recording permission to capture system audio. Please grant it in System Settings → Privacy & Security → Screen Recording, then click Start again.\n\nUpgrading? Remove the JaSub entry from Screen Recording, relaunch JaSub, grant permission when prompted, then relaunch once more when macOS asks you to.",
                 comment: "")
             return
         }
@@ -569,7 +569,7 @@ final class TranslationEngine: ObservableObject {
                             self?.isRunning = false
                             self?.startupStatus = nil
                             self?.startError = NSLocalizedString("error.micPermissionDenied",
-                                value: "JaSub requires microphone access. Please enable it in System Settings → Privacy & Security → Microphone, then try again.",
+                                value: "LiveSub requires microphone access. Please enable it in System Settings → Privacy & Security → Microphone, then try again.",
                                 comment: "")
                         }
                         return
@@ -581,7 +581,7 @@ final class TranslationEngine: ObservableObject {
                         self?.isRunning = false
                         self?.startupStatus = nil
                         self?.startError = NSLocalizedString("error.micPermissionRestricted",
-                            value: "Microphone access was denied. Please allow JaSub in System Settings → Privacy & Security → Microphone, then try again.",
+                            value: "Microphone access was denied. Please allow LiveSub in System Settings → Privacy & Security → Microphone, then try again.",
                             comment: "")
                     }
                     return
@@ -770,7 +770,7 @@ final class TranslationEngine: ObservableObject {
 
     private func startSessionLog() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let dir  = docs.appendingPathComponent("JaSub", isDirectory: true)
+        let dir  = docs.appendingPathComponent("LiveSub", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let fmt = DateFormatter()
         fmt.dateFormat = "yyyy-MM-dd HH-mm"

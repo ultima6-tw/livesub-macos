@@ -1,6 +1,6 @@
 import Foundation
 
-/// Append-only diagnostic logger. Writes to ~/Documents/JaSub/jasub-debug.log.
+/// Append-only diagnostic logger. Writes to ~/Documents/LiveSub/livesub-debug.log.
 /// Thread-safe via a serial dispatch queue. No-op when isEnabled == false.
 final class DiagnosticLog: @unchecked Sendable {
     static let shared = DiagnosticLog()
@@ -12,12 +12,12 @@ final class DiagnosticLog: @unchecked Sendable {
 
     private static let jasubDir: URL = {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let dir = docs.appendingPathComponent("JaSub", isDirectory: true)
+        let dir = docs.appendingPathComponent("LiveSub", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }()
 
-    static var logFileURL: URL { jasubDir.appendingPathComponent("jasub-debug.log") }
+    static var logFileURL: URL { jasubDir.appendingPathComponent("livesub-debug.log") }
 
     private init() {
         let url = Self.logFileURL

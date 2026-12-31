@@ -7,14 +7,14 @@
 "startup.translationPackMissing" = "Pacchetto di traduzione non installato — verrà usato Apple Intelligence (più lento)";
 
 /* Errors */
-"error.screenCapture" = "JaSub richiede il permesso di Registrazione schermo per acquisire l'audio di sistema. Concedilo in Impostazioni di Sistema → Privacy e sicurezza → Registrazione schermo, poi clicca di nuovo su Avvia. Se continua a fallire (comune dopo un aggiornamento), esci da JaSub e riavvialo.";
-"error.macOSVersion" = "JaSub richiede macOS 26 (Tahoe) o versione successiva (attuale: %@).";
-"error.micPermissionDenied" = "JaSub richiede l'accesso al microfono. Abilitalo in Impostazioni di Sistema → Privacy e sicurezza → Microfono, poi riprova.";
-"error.micPermissionRestricted" = "L'accesso al microfono è stato negato. Consenti JaSub in Impostazioni di Sistema → Privacy e sicurezza → Microfono, poi riprova.";
+"error.screenCapture" = "LiveSub richiede il permesso di Registrazione schermo per acquisire l'audio di sistema. Concedilo in Impostazioni di Sistema → Privacy e sicurezza → Registrazione schermo, poi clicca di nuovo su Avvia. Se continua a fallire (comune dopo un aggiornamento), esci da LiveSub e riavvialo.";
+"error.macOSVersion" = "LiveSub richiede macOS 26 (Tahoe) o versione successiva (attuale: %@).";
+"error.micPermissionDenied" = "LiveSub richiede l'accesso al microfono. Abilitalo in Impostazioni di Sistema → Privacy e sicurezza → Microfono, poi riprova.";
+"error.micPermissionRestricted" = "L'accesso al microfono è stato negato. Consenti LiveSub in Impostazioni di Sistema → Privacy e sicurezza → Microfono, poi riprova.";
 "error.deviceSetFailed" = "Impossibile impostare il dispositivo di ingresso audio (OSStatus %d). Seleziona un dispositivo diverso.";
 "error.invalidInputFormat" = "Il dispositivo selezionato non supporta l'ingresso audio (sampleRate=%.0f channels=%d). Seleziona un dispositivo di ingresso diverso.";
 "error.noConverter" = "Impossibile creare il convertitore di formato audio. Seleziona un dispositivo di ingresso diverso.";
-"error.tapFailed" = "Acquisizione audio di sistema fallita (OSStatus %d). Assicurati che il permesso di Registrazione schermo sia abilitato. Se il problema persiste dopo un aggiornamento, esci e riavvia JaSub.";
+"error.tapFailed" = "Acquisizione audio di sistema fallita (OSStatus %d). Assicurati che il permesso di Registrazione schermo sia abilitato. Se il problema persiste dopo un aggiornamento, esci e riavvia LiveSub.";
 "error.aggregateFailed" = "Creazione del dispositivo audio di sistema fallita (OSStatus %d).";
 "error.procFailed" = "Creazione dell'IOProc audio fallita (OSStatus %d).";
 "error.startFailed" = "Avvio del dispositivo audio fallito (OSStatus %d).";
@@ -37,13 +37,13 @@
 "Start" = "Avvia";
 "Stop" = "Ferma";
 "Log Folder" = "Cartella log";
-"Quit JaSub" = "Esci da JaSub";
+"Quit LiveSub" = "Esci da LiveSub";
 
 /* Subtitle overlay */
 "⟳ Listening" = "⟳ In ascolto";
 "Listening…" = "In ascolto…";
 "Original" = "Originale";
-"JaSub · Click the menu bar icon to start" = "JaSub · Clicca sull'icona nella barra dei menu per iniziare";
+"LiveSub · Click the menu bar icon to start" = "LiveSub · Clicca sull'icona nella barra dei menu per iniziare";
 "Translating…" = "Traduzione in corso…";
 
 /* iOS UI */

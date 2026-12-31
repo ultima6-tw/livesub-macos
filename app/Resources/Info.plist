@@ -33,9 +33,13 @@
     <key>SUPublicEDKey</key>
     <string>m+XzPxJTQ24NdQ9ryLVcWYk2WRzLjJsyVtp8Sf+vDPw=</string>
     <key>CFBundleName</key>
-    <string>JaSub</string>
+    <string>LiveSub</string>
     <key>CFBundleDisplayName</key>
-    <string>JaSub</string>
+    <string>LiveSub</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
     <key>CFBundleIdentifier</key>
     <string>tw.ultima6.jasub</string>
     <key>CFBundleVersion</key>
@@ -43,12 +47,12 @@
     <key>CFBundleShortVersionString</key>
     <string>$(MARKETING_VERSION)</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>JaSub 需要麥克風權限以進行即時語音辨識。</string>
+    <string>LiveSub 需要麥克風權限以進行即時語音辨識。</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>JaSub 需要語音辨識權限以將語音轉換為文字。</string>
+    <string>LiveSub 需要語音辨識權限以將語音轉換為文字。</string>
     <key>NSSystemAudioRecordingUsageDescription</key>
-    <string>JaSub 需要系統音訊權限以擷取瀏覽器音訊。</string>
+    <string>LiveSub 需要系統音訊權限以擷取瀏覽器音訊。</string>
     <key>NSScreenCaptureUsageDescription</key>
-    <string>JaSub 需要螢幕錄製權限以擷取瀏覽器與系統音訊。</string>
+    <string>LiveSub 需要螢幕錄製權限以擷取瀏覽器與系統音訊。</string>
 </dict>
 </plist>

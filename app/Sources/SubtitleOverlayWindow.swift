@@ -256,7 +256,7 @@ struct TranslationTextView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 4) {
                 if isIdle {
-                    Text("JaSub · Click the menu bar icon to start")
+                    Text("LiveSub · Click the menu bar icon to start")
                         .font(.system(size: 20))
                         .foregroundStyle(.white.opacity(0.35))
                 } else if engine.subtitleLines.isEmpty {

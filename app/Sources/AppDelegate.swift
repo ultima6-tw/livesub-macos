@@ -24,7 +24,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem?.button {
             button.image = NSImage(systemSymbolName: "captions.bubble.fill",
-                                   accessibilityDescription: "JaSub")
+                                   accessibilityDescription: "LiveSub")
             button.action = #selector(handleClick(_:))
             button.target = self
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -36,7 +36,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] running in
                 self?.statusItem?.button?.image = NSImage(
                     systemSymbolName: running ? "captions.bubble.fill" : "captions.bubble",
-                    accessibilityDescription: "JaSub"
+                    accessibilityDescription: "LiveSub"
                 )
                 self?.statusItem?.button?.appearsDisabled = false
                 if running {
@@ -101,7 +101,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             : NSLocalizedString("Start", comment: "")
         menu.addItem(NSMenuItem(title: runTitle, action: #selector(toggleRunning), keyEquivalent: ""))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: NSLocalizedString("Quit JaSub", comment: ""), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: NSLocalizedString("Quit LiveSub", comment: ""), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
         statusItem?.menu = nil

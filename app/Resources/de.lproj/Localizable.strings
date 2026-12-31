@@ -7,14 +7,14 @@
 "startup.translationPackMissing" = "Übersetzungspaket nicht installiert — Apple Intelligence wird verwendet (langsamer)";
 
 /* Errors */
-"error.screenCapture" = "JaSub benötigt die Berechtigung zur Bildschirmaufnahme, um Systemton aufzunehmen. Bitte erteilen Sie diese unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme und klicken Sie dann erneut auf Starten. Falls es weiterhin fehlschlägt (häufig nach einem Upgrade), beenden Sie JaSub und starten Sie es neu.";
-"error.macOSVersion" = "JaSub erfordert macOS 26 (Tahoe) oder neuer (aktuell: %@).";
-"error.micPermissionDenied" = "JaSub benötigt Zugriff auf das Mikrofon. Bitte aktivieren Sie ihn unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und versuchen Sie es erneut.";
-"error.micPermissionRestricted" = "Der Mikrofonzugriff wurde verweigert. Bitte erlauben Sie JaSub unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und versuchen Sie es erneut.";
+"error.screenCapture" = "LiveSub benötigt die Berechtigung zur Bildschirmaufnahme, um Systemton aufzunehmen. Bitte erteilen Sie diese unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme und klicken Sie dann erneut auf Starten. Falls es weiterhin fehlschlägt (häufig nach einem Upgrade), beenden Sie LiveSub und starten Sie es neu.";
+"error.macOSVersion" = "LiveSub erfordert macOS 26 (Tahoe) oder neuer (aktuell: %@).";
+"error.micPermissionDenied" = "LiveSub benötigt Zugriff auf das Mikrofon. Bitte aktivieren Sie ihn unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und versuchen Sie es erneut.";
+"error.micPermissionRestricted" = "Der Mikrofonzugriff wurde verweigert. Bitte erlauben Sie LiveSub unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und versuchen Sie es erneut.";
 "error.deviceSetFailed" = "Audioeingangsgerät konnte nicht festgelegt werden (OSStatus %d). Bitte wählen Sie ein anderes Gerät.";
 "error.invalidInputFormat" = "Das ausgewählte Gerät unterstützt keine Audioeingabe (sampleRate=%.0f channels=%d). Bitte wählen Sie ein anderes Eingangsgerät.";
 "error.noConverter" = "Audioformatkonverter konnte nicht erstellt werden. Bitte wählen Sie ein anderes Eingangsgerät.";
-"error.tapFailed" = "Systemtonaufnahme fehlgeschlagen (OSStatus %d). Bitte stellen Sie sicher, dass die Bildschirmaufnahme-Berechtigung aktiviert ist. Falls das Problem nach einem Upgrade weiterhin besteht, beenden Sie JaSub und starten Sie es neu.";
+"error.tapFailed" = "Systemtonaufnahme fehlgeschlagen (OSStatus %d). Bitte stellen Sie sicher, dass die Bildschirmaufnahme-Berechtigung aktiviert ist. Falls das Problem nach einem Upgrade weiterhin besteht, beenden Sie LiveSub und starten Sie es neu.";
 "error.aggregateFailed" = "Erstellung des Systemtongeräts fehlgeschlagen (OSStatus %d).";
 "error.procFailed" = "Erstellung des Audio-IOProc fehlgeschlagen (OSStatus %d).";
 "error.startFailed" = "Audiogerät konnte nicht gestartet werden (OSStatus %d).";
@@ -37,13 +37,13 @@
 "Start" = "Starten";
 "Stop" = "Stoppen";
 "Log Folder" = "Protokollordner";
-"Quit JaSub" = "JaSub beenden";
+"Quit LiveSub" = "LiveSub beenden";
 
 /* Subtitle overlay */
 "⟳ Listening" = "⟳ Zuhören";
 "Listening…" = "Zuhören…";
 "Original" = "Original";
-"JaSub · Click the menu bar icon to start" = "JaSub · Klicken Sie auf das Menüleistensymbol zum Starten";
+"LiveSub · Click the menu bar icon to start" = "LiveSub · Klicken Sie auf das Menüleistensymbol zum Starten";
 "Translating…" = "Wird übersetzt…";
 
 /* iOS UI */

@@ -39,7 +39,7 @@ struct MenuBarView: View {
         VStack(alignment: .leading, spacing: 10) {
 
             HStack(alignment: .firstTextBaseline) {
-                Label("JaSub", systemImage: "captions.bubble.fill")
+                Label("LiveSub", systemImage: "captions.bubble.fill")
                     .font(.headline)
                 Spacer()
                 if let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
@@ -331,7 +331,7 @@ struct MenuBarView: View {
                 Button("Log Folder") { openLogsFolder() }
                     .buttonStyle(.bordered)
 
-                Button("Quit JaSub") { NSApp.terminate(nil) }
+                Button("Quit LiveSub") { NSApp.terminate(nil) }
                     .buttonStyle(.bordered)
             }
         }
@@ -362,7 +362,7 @@ struct MenuBarView: View {
 
     private func openLogsFolder() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let dir  = docs.appendingPathComponent("JaSub", isDirectory: true)
+        let dir  = docs.appendingPathComponent("LiveSub", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         NSWorkspace.shared.open(dir)
     }

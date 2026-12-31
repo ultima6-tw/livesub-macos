@@ -7,14 +7,14 @@
 "startup.translationPackMissing" = "حزمة الترجمة غير مثبّتة — سيتم استخدام Apple Intelligence (أبطأ)";
 
 /* Errors */
-"error.screenCapture" = "يحتاج JaSub إلى إذن تسجيل الشاشة لالتقاط صوت النظام. يُرجى منحه من إعدادات النظام ← الخصوصية والأمان ← تسجيل الشاشة، ثم انقر على بدء مرة أخرى. إذا استمر الفشل (شائع بعد الترقية)، أغلق JaSub وأعد تشغيله.";
-"error.macOSVersion" = "يتطلب JaSub نظام macOS 26 (Tahoe) أو أحدث (الإصدار الحالي: %@).";
-"error.micPermissionDenied" = "يحتاج JaSub إلى الوصول إلى الميكروفون. يُرجى تفعيله من إعدادات النظام ← الخصوصية والأمان ← الميكروفون، ثم حاول مرة أخرى.";
-"error.micPermissionRestricted" = "تم رفض الوصول إلى الميكروفون. يُرجى السماح لـ JaSub من إعدادات النظام ← الخصوصية والأمان ← الميكروفون، ثم حاول مرة أخرى.";
+"error.screenCapture" = "يحتاج LiveSub إلى إذن تسجيل الشاشة لالتقاط صوت النظام. يُرجى منحه من إعدادات النظام ← الخصوصية والأمان ← تسجيل الشاشة، ثم انقر على بدء مرة أخرى. إذا استمر الفشل (شائع بعد الترقية)، أغلق LiveSub وأعد تشغيله.";
+"error.macOSVersion" = "يتطلب LiveSub نظام macOS 26 (Tahoe) أو أحدث (الإصدار الحالي: %@).";
+"error.micPermissionDenied" = "يحتاج LiveSub إلى الوصول إلى الميكروفون. يُرجى تفعيله من إعدادات النظام ← الخصوصية والأمان ← الميكروفون، ثم حاول مرة أخرى.";
+"error.micPermissionRestricted" = "تم رفض الوصول إلى الميكروفون. يُرجى السماح لـ LiveSub من إعدادات النظام ← الخصوصية والأمان ← الميكروفون، ثم حاول مرة أخرى.";
 "error.deviceSetFailed" = "فشل تعيين جهاز إدخال الصوت (OSStatus %d). يُرجى اختيار جهاز مختلف.";
 "error.invalidInputFormat" = "الجهاز المحدد لا يدعم إدخال الصوت (sampleRate=%.0f channels=%d). يُرجى اختيار جهاز إدخال مختلف.";
 "error.noConverter" = "فشل إنشاء محوّل تنسيق الصوت. يُرجى اختيار جهاز إدخال مختلف.";
-"error.tapFailed" = "فشل التقاط صوت النظام (OSStatus %d). يُرجى التأكد من تفعيل إذن تسجيل الشاشة. إذا استمرت المشكلة بعد الترقية، أغلق JaSub وأعد تشغيله.";
+"error.tapFailed" = "فشل التقاط صوت النظام (OSStatus %d). يُرجى التأكد من تفعيل إذن تسجيل الشاشة. إذا استمرت المشكلة بعد الترقية، أغلق LiveSub وأعد تشغيله.";
 "error.aggregateFailed" = "فشل إنشاء جهاز صوت النظام (OSStatus %d).";
 "error.procFailed" = "فشل إنشاء IOProc الصوت (OSStatus %d).";
 "error.startFailed" = "فشل تشغيل جهاز الصوت (OSStatus %d).";
@@ -37,13 +37,13 @@
 "Start" = "بدء";
 "Stop" = "إيقاف";
 "Log Folder" = "مجلد السجلات";
-"Quit JaSub" = "إنهاء JaSub";
+"Quit LiveSub" = "إنهاء LiveSub";
 
 /* Subtitle overlay */
 "⟳ Listening" = "⟳ جارٍ الاستماع";
 "Listening…" = "جارٍ الاستماع…";
 "Original" = "الأصل";
-"JaSub · Click the menu bar icon to start" = "JaSub · انقر على أيقونة شريط القائمة للبدء";
+"LiveSub · Click the menu bar icon to start" = "LiveSub · انقر على أيقونة شريط القائمة للبدء";
 "Translating…" = "جارٍ الترجمة…";
 
 /* iOS UI */
