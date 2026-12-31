@@ -27,10 +27,19 @@ import SwiftUI
 }
 
 // Hosting view with size constraints removed so the window can resize freely
-@MainActor private func hostingView<V: View>(_ view: V) -> NSHostingView<V> {
+@MainActor private func hostingView<V: View>(_ view: V) -> NSView {
     let hv = NSHostingView(rootView: view)
     hv.sizingOptions = []   // don't lock window to SwiftUI ideal size
-    return hv
+    // The hidden title bar still reports a ~32pt top safe area, which pushed the
+    // visible box down and left an invisible strip above it. Ignore it so the
+    // visible box fills the window and its edges are the real drag/resize edges.
+    hv.safeAreaRegions = []
+    // Wrap it: as the window's direct contentView, NSHostingView resets
+    // `panel.minSize` to zero, so the window could shrink past its drag handle.
+    let container = NSView(frame: hv.frame)
+    hv.autoresizingMask = [.width, .height]
+    container.addSubview(hv)
+    return container
 }
 
 // MARK: - Manual window drag
@@ -72,6 +81,11 @@ private final class WindowDragTracker {
 private final class DragHandleNSView: NSView {
     private let tracker = WindowDragTracker()
 
+    // The panel is usually not key: react to the first click, and don't let the
+    // (invisible) title bar start a second, native drag on top of the manual one.
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override var mouseDownCanMoveWindow: Bool { false }
+
     override func mouseDown(with event: NSEvent) { tracker.mouseDown(in: self) }
     override func mouseDragged(with event: NSEvent) { tracker.mouseDragged(in: self) }
     override func mouseUp(with event: NSEvent) { tracker.mouseUp() }
@@ -81,7 +95,7 @@ private final class DragHandleNSView: NSView {
 struct WindowDragHandle: View {
     var body: some View {
         DragHandleRepresentable()
-            .frame(height: 16)
+            .frame(height: 22)
             .overlay {
                 Capsule()
                     .fill(.white.opacity(0.25))
@@ -101,26 +115,26 @@ private struct DragHandleRepresentable: NSViewRepresentable {
 @MainActor func makeOriginalPanel(above referenceFrame: NSRect) -> NSPanel {
     let frame = NSRect(
         x: referenceFrame.minX,
-        y: referenceFrame.maxY + 8,
+        y: referenceFrame.maxY + 12,
         width: referenceFrame.width,
-        height: 72
+        height: 66
     )
     let panel = makePanel(frame: frame)
-    panel.minSize = NSSize(width: 200, height: 44)
     panel.contentView = hostingView(OriginalTextView())
+    panel.minSize = NSSize(width: 200, height: 66)
     return panel
 }
 
 @MainActor func makeTranslationPanel() -> NSPanel {
     let screen = NSScreen.main ?? NSScreen.screens[0]
     let sf = screen.visibleFrame
-    let width: CGFloat = min(sf.width * 0.75, 920)
-    let height: CGFloat = 120
+    let width: CGFloat = min(sf.width * 0.75, 920) - 20
+    let height: CGFloat = 80
     let x = sf.minX + (sf.width - width) / 2
-    let y = sf.minY + 56
+    let y = sf.minY + 66
     let panel = makePanel(frame: NSRect(x: x, y: y, width: width, height: height))
-    panel.minSize = NSSize(width: 200, height: 50)
     panel.contentView = hostingView(TranslationTextView())
+    panel.minSize = NSSize(width: 200, height: 78)
     panel.orderFront(nil)
     return panel
 }
@@ -145,7 +159,6 @@ struct OriginalTextView: View {
                         .strokeBorder(.white.opacity(0.08), lineWidth: 1)
                 }
         }
-        .padding(8)
     }
 
     private var originalScrollView: some View {
@@ -235,7 +248,6 @@ struct TranslationTextView: View {
                         .strokeBorder(.white.opacity(isIdle ? 0.08 : 0), lineWidth: 1)
                 }
         }
-        .padding(10)
         .animation(.easeInOut(duration: 0.2), value: isIdle)
     }
 
